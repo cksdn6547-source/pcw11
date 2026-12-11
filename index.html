@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASAN·CHEONAN CAMPUS GOURMET | 아산·천안 학교 근처 단골 맛집·카페 리뉴얼</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Pretendard & Inter 폰트 -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Pretendard', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FAF8F5',
+                        espresso: '#2C221E',
+                        latte: '#E8DFD5',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cream text-espresso font-sans antialiased selection:bg-amber-200 selection:text-espresso">
+
+    <!-- 상단 네비게이션 -->
+    <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-stone-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-espresso text-cream flex items-center justify-center shadow-sm">
+                    <i data-lucide="utensils-crossed" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="font-bold text-base sm:text-lg tracking-tight leading-none">ASAN · CHEONAN GUIDE</span>
+                        <span class="px-1.5 py-0.5 rounded-md bg-amber-500/15 text-amber-800 text-[10px] font-extrabold">RENEWAL</span>
+                    </div>
+                    <span class="text-[11px] text-stone-500 font-medium tracking-wider block mt-0.5">학교 근처 단골 맛집 · 카페 큐레이션</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button onclick="openAddModal()" class="px-3.5 py-2 rounded-xl bg-white border border-stone-200 text-xs sm:text-sm font-semibold hover:bg-stone-100 transition flex items-center gap-1.5 shadow-sm">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    <span>단골집 추가</span>
+                </button>
+                <button onclick="copyManualSummary()" class="px-3.5 py-2 rounded-xl bg-espresso text-cream text-xs sm:text-sm font-semibold hover:bg-stone-800 transition flex items-center gap-1.5 shadow-sm">
+                    <i data-lucide="share-2" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">매뉴얼 복사</span>
+                    <span class="sm:hidden">공유</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 히어로 섹션 -->
+    <section class="relative overflow-hidden pt-16 pb-14 sm:pt-24 sm:pb-20 px-4 sm:px-6 border-b border-stone-200/70">
+        <!-- 메인 배경 사진 레이어 -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1920&q=85" 
+                 alt="아산 천안 학교 근처 단골 맛집 카페 리뉴얼 배경" 
+                 onerror="this.onerror=null; this.src='https://placehold.co/1920x800/3E2C23/FAF8F5?text=Asan+Cheonan+Campus+Gourmet';"
+                 class="w-full h-full object-cover object-center">
+            <div class="absolute inset-0 bg-black/45"></div>
+        </div>
+
+        <div class="relative z-10 max-w-4xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-espresso/85 text-amber-200 text-xs font-semibold mb-6 border border-amber-400/30 shadow-md">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-300"></i>
+                <span>충남 아산(탕정·신창·배방) · 천안(안서·두정·신부) 캠퍼스 로컬 가이드</span>
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight mb-5 drop-shadow-md">
+                선문대학생이 직접 검증한<br class="hidden sm:block" />
+                <span class="text-amber-300">아산·천안 단골 맛집·카페 리뉴얼</span>
+            </h1>
+            <p class="text-stone-100 font-medium text-sm sm:text-lg max-w-2xl mx-auto leading-relaxed mb-8 drop-shadow">
+                학식 대신 든든한 점심 한 끼부터 공강 시간 카공·디저트 성지까지! 
+                아산·천안 캠퍼스 일대 단골 스팟의 대표 음식 사진과 <strong class="text-amber-200">음식 맞춤 컬러 팔레트</strong>를 새롭게 리뉴얼했습니다.
+            </p>
+
+            <!-- 카테고리 필터 버튼 -->
+            <div id="filterContainer" class="flex flex-wrap items-center justify-center gap-2">
+                <button data-filter="all" class="filter-btn active px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold bg-espresso text-cream shadow-lg transition">
+                    전체 보기 (12)
+                </button>
+                <button data-filter="meal" class="filter-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold bg-white text-stone-800 border border-stone-200 hover:bg-stone-100 shadow-md transition">
+                    🍚 든든한 한 끼·단골 맛집
+                </button>
+                <button data-filter="study" class="filter-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold bg-white text-stone-800 border border-stone-200 hover:bg-stone-100 shadow-md transition">
+                    💻 카공·조용한 카페
+                </button>
+                <button data-filter="dessert" class="filter-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold bg-white text-stone-800 border border-stone-200 hover:bg-stone-100 shadow-md transition">
+                    🍰 디저트·브런치 맛집
+                </button>
+                <button data-filter="mood" class="filter-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold bg-white text-stone-800 border border-stone-200 hover:bg-stone-100 shadow-md transition">
+                    📸 인스타 감성·데이트
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 매뉴얼 그리드 섹션 -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-20">
+        <!-- 지역 탭 + 검색 바 -->
+        <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 mb-8 bg-white p-3.5 rounded-2xl border border-stone-200/80 shadow-sm">
+            <!-- 지역 선택 탭 (전체 / 아산권 / 천안권) -->
+            <div class="flex items-center gap-1.5 bg-stone-100 p-1 rounded-xl shrink-0">
+                <button data-region="all" class="region-btn active px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-espresso shadow-xs transition">전체 지역</button>
+                <button data-region="asan" class="region-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-stone-600 hover:text-espresso transition">아산 (탕정·배방·신창)</button>
+                <button data-region="cheonan" class="region-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-stone-600 hover:text-espresso transition">천안 (안서·두정·신부)</button>
+            </div>
+
+            <!-- 검색창 -->
+            <div class="relative flex-1">
+                <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input type="text" id="searchInput" placeholder="가게 이름, 메뉴(예: 돈카츠, 파스타, 크로플, 말차) 또는 동네 검색..." 
+                    class="w-full pl-10 pr-4 py-2 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500 transition">
+            </div>
+
+            <div class="flex items-center justify-between md:justify-end gap-2 text-xs text-stone-500 px-1 shrink-0">
+                <span>컬러칩 클릭 시 색상명 복사</span>
+                <span class="px-2.5 py-1 rounded-lg bg-stone-100 font-semibold text-stone-700" id="resultCount">총 12곳</span>
+            </div>
+        </div>
+
+        <!-- 카드 리스트 렌더링 영역 -->
+        <div id="cafeGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+            <!-- JavaScript로 동적 생성 -->
+        </div>
+    </main>
+
+    <!-- 컬러 매뉴얼 가이드 푸터 -->
+    <footer class="bg-white border-t border-stone-200 py-12 px-4 sm:px-6">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div>
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="w-3 h-3 rounded-full bg-[#D9534F]"></span>
+                    <span class="w-3 h-3 rounded-full bg-[#C87D32]"></span>
+                    <span class="w-3 h-3 rounded-full bg-[#5A7D3B]"></span>
+                    <h3 class="font-bold text-base">아산·천안 캠퍼스 맛집·카페 리뉴얼 매뉴얼 기준</h3>
+                </div>
+                <p class="text-xs sm:text-sm text-stone-500 max-w-xl leading-relaxed">
+                    선문대를 비롯한 아산·천안 대학가 학생들이 자주 찾는 단골 식당과 카페의 시그니처 음식 사진에서 고유의 색감(소스, 면·빵, 크림, 토핑 등)을 추출해 3가지 확정 조화 컬러로 큐레이션했습니다.
+                </p>
+            </div>
+            <div class="text-xs text-stone-400">
+                © 2026 Asan·Cheonan Campus Gourmet & Cafe Renewal Manual.
+            </div>
+        </div>
+    </footer>
+
+    <!-- 상세 보기 모달 -->
+    <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-stone-100 animate-fadeIn">
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <!-- 새 단골 맛집·카페 추가 모달 -->
+    <div id="addModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-stone-100">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold">매뉴얼에 새 단골 맛집·카페 추가</h3>
+                <button onclick="closeAddModal()" class="p-2 rounded-full hover:bg-stone-100 text-stone-500">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form id="addCafeForm" class="space-y-3.5 text-sm">
+                <div class="grid grid-cols-3 gap-2.5">
+                    <div class="col-span-2">
+                        <label class="block font-semibold mb-1 text-stone-700">가게 이름</label>
+                        <input type="text" id="newName" required placeholder="예: 탕정 카츠하우스" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-espresso">
+                    </div>
+                    <div>
+                        <label class="block font-semibold mb-1 text-stone-700">권역</label>
+                        <select id="newRegion" class="w-full px-3 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-espresso bg-white">
+                            <option value="asan">아산권</option>
+                            <option value="cheonan">천안권</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-semibold mb-1 text-stone-700">상세 위치</label>
+                        <input type="text" id="newLocation" required placeholder="예: 선문대 정문 도보 5분" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-espresso">
+                    </div>
+                    <div>
+                        <label class="block font-semibold mb-1 text-stone-700">카테고리</label>
+                        <select id="newCategory" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-espresso bg-white">
+                            <option value="meal">든든한 한 끼·단골 맛집</option>
+                            <option value="study">카공·조용한 카페</option>
+                            <option value="dessert">디저트·브런치 맛집</option>
+                            <option value="mood">인스타 감성·데이트</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-semibold mb-1 text-stone-700">대표 메뉴 (음식/음료)</label>
+                    <input type="text" id="newMenu" required placeholder="예: 등심 돈카츠 정식 & 냉모밀" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-espresso">
+                </div>
+                <div>
+                    <label class="block font-semibold mb-1 text-stone-700">확정 무드 컬러 팔레트 (카테고리 자동 매칭)</label>
+                    <div id="fixedColorPreview" class="p-3 rounded-xl bg-stone-50 border border-stone-200 flex items-center justify-between">
+                        <!-- JS로 자동 업데이트 -->
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-semibold mb-1 text-stone-700">단골 추천 코멘트</label>
+                    <textarea id="newDesc" rows="2" required placeholder="가성비, 양, 브레이크타임 여부, 추천 좌석 등을 적어주세요." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-espresso"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-espresso text-cream font-semibold hover:bg-stone-800 transition mt-2">
+                    리뉴얼 리스트에 등록하기
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 토스트 알림 메시지 박스 -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-espresso text-cream text-xs sm:text-sm font-medium shadow-xl opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400"></i>
+        <span id="toastText">복사되었습니다.</span>
+    </div>
+
+    <script>
+        // 아산·천안 학교 근처 단골 맛집 & 카페 리뉴얼 데이터
+        let spots = [
+            {
+                id: 1,
+                region: "asan",
+                regionLabel: "아산 · 선문대 후문",
+                name: "후문 수제 카츠 & 소바 공방",
+                location: "아산시 탕정면 선문대 후문 도보 3분",
+                category: "meal",
+                categoryLabel: "든든한 한 끼·단골 맛집",
+                menu: "두툼 등심 돈카츠 & 트러플 소금",
+                price: "등심카츠 9,500원 / 치즈카츠 10,500원",
+                image: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=800&q=80",
+                fallback: "https://placehold.co/800x500/F5E2C8/7C4A1E?text=Crispy+Pork+Katsu",
+                colorThemeName: "Golden Katsu & Cabbage Fresh",
+                colors: [
+                    { hex: "#C97A2B", name: "바삭 튀김 골드" },
+                    { hex: "#F7F3E8", name: "고슬 쌀밥 화이트" },
+                    { hex: "#5E8C4A", name: "양배추 샐러드 그린" }
+                ],
+                hours: "11:00 - 20:30 (브레이크 15:00-17:00)",
+                tip: "공강 시간 11시 30분 전에 가야 웨이팅 없이 먹을 수 있는 선문대생 1티어 단골 돈카츠 맛집입니다.",
+                tags: ["#아산맛집", "#선문대후문", "#겉바속촉카츠"]
+            },
+            {
+                id: 2,
+                region: "asan",
+                regionLabel: "아산 · 지중해마을",
+                name: "메종 드 지중해 (탕정 지중해마을)",
+                location: "아산시 탕정면 지중해마을 (정문 차량 4분)",
+                category: "mood",
+                categoryLabel: "인스타 감성·데이트",
+                menu: "생딸기 크림 크로와상 & 아인슈페너",
+                price: "크로와상 6,800원 / 커피 5,500원",
+                image: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80",
+                fallback: "https://placehold.co/800x500/F4E4E1/8C3B3B?text=Strawberry+Croissant",
+                colorThemeName: "Strawberry Cream & Roasted Bean",
+                colors: [
+                    { hex: "#D9534F", name: "베리 레드" },
+                    { hex: "#F9EAE1", name: "생크림 아이보리" },
+                    { hex: "#4A3525", name: "에스프레소 브라운" }
+                ],
+                hours: "10:00 - 22:00",
+                tip: "산토리니풍 하얀 건물 테라스석에서 햇살 받을 때 딸기 크로와상 사진이 가장 잘 나옵니다.",
+                tags: ["#지중해마을", "#채광맛집", "#딸기디저트"]
+            },
+            {
+                id: 3,
+                region: "cheonan",
+                regionLabel: "천안 · 안서동 대학가",
+                name: "안서 호수뷰 바질 파스타 하우스",
+                location: "천안시 동남구 안서동 천호지 카페거리",
+                category: "meal",
+                categoryLabel: "든든한 한 끼·단골 맛집",
+                menu: "새우 바질 크림 파스타 & 마늘 바게트",
+                price: "바질 파스타 11,900원 / 리조또 12,500원",
+                image: "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=800&q=80",
+                fallback: "https://placehold.co/800x500/E4EFE0/3B6334?text=Basil+Cream+Pasta",
+                colorThemeName: "Fresh Basil & Creamy Parmesan",
+                colors: [
+                    { hex: "#4C7C3E", name: "생바질 페스토" },
+                    { hex: "#F6EFE0", name: "파마산 크림" },
+                    { hex: "#D96B43", name: "구운 새우 코랄" }
+                ],
+                hours: "11:30 - 21:00",
+                tip: "천호지(단대호수) 산책 코스와 바로 이어져 있어 동기들과 점심 회식이나 데이트 코스로 인기가 높습니다.",
+                tags: ["#천안맛집", "#안서동파스타", "#천호지뷰"]
+            },
+            {
+                id: 4,
+                region: "asan",
+                regionLabel: "아산 · 선문대 후문",
+                name: "오후의 서재 로스터리",
+                location: "아산시 탕정면 선문대 후문 원룸촌 도보 4분",
+                category: "study",
+                categoryLabel: "카공·조용한 카페",
+                menu: "교토 우지 말차 테린느 & 콜드브루",
+                price: "테린느 6,000원 / 콜드브루 4,800원",
+                image: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=800&q=80",
+                fallback: "https://placehold.co/800x500/E3EAD8/3B5226?text=Matcha+Terrine",
+                colorThemeName: "Deep Matcha & Cedar Wood",
+                colors: [
+                    { hex: "#5A7D3B", name: "우지 말차 그린" },
+                    { hex: "#EDE6D6", name: "오트밀 베이지" },
+                    { hex: "#2D3326", name: "다크 포레스트" }
+                ],
+                hours: "09:00 - 23:00 (시험기간 24시)",
+                tip: "전 좌석 멀티탭 콘센트가 구비되어 있으며, 쌉싸름한 말차 테린느가 밤샘 공부 당 충전에 최고입니다.",
+                tags: ["#카공성지", "#콘센트많음", "#말차덕후"]
+            },
+            {
+                id: 5,
+                region: "cheonan",
+                regionLabel: "천안 · 두정/신부동",
+                name: "신부동 뚝배기 불고기 & 솥밥집",
+                location: "천안시 동남구 신부동 먹자골목 (터미널 도보 6분)",
+                category: "meal",
+                categoryLabel: "든든한 한 끼·단골 맛집",
+                menu: "직화 제육 솥밥 정식 & 된장찌개",
+                price: "제육 솥밥 10,000원 / 불고기 솥밥 11,000원",
+                image: "https://images.unsplash.com/photo-1553163147-622ab57be1c7?auto=format&fit=crop&w=800&q=80",
+                fallback: "https://placehold.co/800x500/F3DFD8/8F3424?text=Spicy+Pork+Rice",
+                colorThemeName: "Gochujang Red & Stone Pot",
+                colors: [
+                    { hex: "#C0392B", name: "직화 고추장 레드" },
+                    { hex: "#F7F1E5", name: "누룽지 솥밥 아이보리" },
+                    { hex: "#3D352E", name: "돌솥 차콜" }
+                ],
+                hours: "10:30 - 21:30",
+                tip: "공강 날 천안 시내(신부동) 나올 때 대학생들이 가장 많이 찾는 집밥 스타일 단골 솥밥 맛집입니다.",
+                tags: ["#천안신부동", "#가성비솥밥", "#집밥느낌"]
+            },
+            {
+                id: 6,
+                region: "asan",
+                regionLabel: "아산 · 선문대 정문",
+                name: "브라운 버터 베이크하우스",
+                location: "아산시 탕정면 선문대 정문 건너편 도보 6분",
+                category: "dessert",
+                categoryLabel: "디저트·브런치 맛집",
+                menu: "솔티드 카라멜 크로플 & 바닐라빈 라떼",
+                price: "크로플 7,500원 / 라떼 5,200원",
+                image: "https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&w=800&q=80",
+                fallback: "https://placehold.co/800x500/F5E6D3/8C5828?text=Caramel+Croffle",
+                colorThemeName: "Golden Caramel & Warm Butter",
+                colors: [
+                    { hex: "#C87D32", name: "카라멜 앰버" },
+                    { hex: "#F7EAD7", name: "버터 크림" },
+                    { hex: "#6E3F19", name: "메이플 브라운" }
+                ],
+                hours: "11:00 - 21:30",
+                tip: "오전 11시 30분 갓 구운 페이스트리가 나오는 시간에 맞춰 가면 겉바속촉 크로플을 맛볼 수 있어요.",
+                tags: ["#겉바속촉", "#공강브런치", "#버터향가득"]
+            },
+            {
+                id: 7,
+                region: "cheonan",
+                regionLabel: "천안 · 안서동 대학가",
+                name: "레이크사이드 브릭 로스터스",
+                location: "천안시 동남구 안서동 대학가 로데오길",
+                category: "study",
+                categoryLabel: "카공·조용한 카페",
+                menu: "흑임자 크림 라떼 & 바스크 치즈케이크",
+                price: "흑임자라떼 5,500원 / 치즈케이크 6,200원",
+                image: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=800&q=80",
+                fallback: "https://placehold.co/800x500/E5E2DF/3A3633?text=Black+Sesame",
+                colorThemeName: "Roasted Sesame & Burnt Cheese",
+                colors: [
+                    { hex: "#4A4643", name: "흑임자 차콜" },
+                    { hex: "#EAE3D5", name: "치즈 크림" },
+                    { hex: "#A86832", name: "번트 오크" }
+                ],
+                hours: "09:00 - 23:30",
+                tip: "2층 통창 좌석이 넓고 와이파이가 빨라서 노트북 작업이나 조별 과제 미팅 장소로 인기가 많습니다.",
+                tags: ["#천안카공", "#고소한흑임자", "#넓은테이블"]
+            },
+            {
+                id: 8,
+                region: "asan",
+                regionLabel: "아산 · 선문대 후문",
+                name: "솔티드 베이글 팩토리",
+                location: "아산시 탕정면 선문대 후문 먹자골목 도보 3분",
+                category: "dessert",
+                categoryLabel: "디저트·브런치 맛집",
+                menu: "쪽파 크림치즈 베이글 & 토마토 바질 에이드",
+                price: "베이글 5,800원 / 에이드 5,500원",
+                image: "https://images.unsplash.com/photo-1585478259715-876acc5be8eb?auto=format&fit=crop&w=800&q=80",
+                fallback: "https://placehold.co/800x500/F3EAD8/6B5335?text=Cream+Cheese+Bagel",
+                colorThemeName: "Toasted Sesame & Chive Cream",
+                colors: [
+                    { hex: "#C48F5A", name: "구운 베이글 골드" },
+                    { hex: "#FBF9F2", name: "크림치즈 화이트" },
+                    { hex: "#4F772D", name: "프레시 쪽파 그린" }
+                ],
+                hours: "09:30 - 20:30",
+                tip: "점심시간 학식 대신 든든하게 한 끼 해결하고 싶을 때 추천하는 선문대생 찐 단골 베이글 맛집입니다.",
+                tags: ["#점심대용", "#쪽파크림치즈", "#후문맛집"]
+            },
+            {
+                id: 9,
+                region: "asan",
+                regionLabel: "아산 · 배방/탕정역",
+                name: "탕정역 직화 닭갈비 & 막국수",
+                location: "아산시 탕정면 탕정역 1번 출구 도보 4분",
+                category: "meal",
+                categoryLabel: "든든한 한 끼·단골 맛집",
+                menu: "치즈 퐁듀 춘천 닭갈비 & 들기름 막국수",
+                price: "닭갈비(1인) 12,000원 / 막국수 8,000원",
+                image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80",
+                fallback: "https://placehold.co/800x500/F6E1D3/8A3B1E?text=Spicy+Chicken+Grill",
+                colorThemeName: "Charcoal Grill & Melted Mozzarella",
+                colors: [
+                    { hex: "#B83B2A", name: "매콤 양념 레드" },
+                    { hex: "#FAF0CA", name: "모짜렐라 치즈" },
+                    { hex: "#5C4033", name: "들기름 메밀 브라운" }
+                ],
+                hours: "11:30 - 22:30",
+                tip: "동아리 뒷풀이나 시험 끝난 날 탕정역 앞에서 친구들과 푸짐하게 볶음밥까지 볶아먹기 좋은 단골집입니다.",
+                tags: ["#동아리뒷풀이", "#탕정역맛집", "#치즈닭갈비"]
+            },
+            {
+                id: 10,
+                region: "cheonan",
+                regionLabel: "천안 · 불당/신부 카페거리",
+                name: "피치 블라썸 티룸",
+                location: "천안시 서북구 불당동 카페거리 (아산탕정 인접)",
+                category: "mood",
+                categoryLabel: "인스타 감성·데이트",
+                menu: "납작복숭아 우롱 밀크티 & 복숭아 타르트",
+                price: "밀크티 6,000원 / 타르트 6,800원",
+                image: "https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=800&q=80",
+                fallback: "https://placehold.co/800x500/FCE8E6/A64B4B?text=Peach+Tart",
+                colorThemeName: "Blush Peach & Oolong Milk",
+                colors: [
+                    { hex: "#F29C8B", name: "블러쉬 피치" },
+                    { hex: "#FFF4EE", name: "밀크폼 크림" },
+                    { hex: "#9E6B55", name: "우롱 티 브라운" }
+                ],
+                hours: "11:00 - 21:00",
+                tip: "아산 탕정과 천안 불당 경계에 있어 접근성이 좋고, 은은한 복숭아 디저트와 감성 인테리어가 돋보입니다.",
+                tags: ["#천안불당카페", "#복숭아디저트", "#핑크무드"]
+            },
+            {
+                id: 11,
+                region: "asan",
+                regionLabel: "아산 · 한들물빛도시",
+                name: "스윗 피스타치오 젤라떼리아",
+                location: "아산시 탕정면 한들물빛도시 수변상가",
+                category: "dessert",
+                categoryLabel: "디저트·브런치 맛집",
+                menu: "시칠리아 피스타치오 젤라또 & 콘파냐",
+                price: "젤라또 2가지맛 5,000원 / 콘파냐 4,500원",
+                image: "https://images.unsplash.com/photo-1557142046-c704a3adf364?auto=format&fit=crop&w=800&q=80",
+                fallback: "https://placehold.co/800x500/E2ECE1/3D5A3C?text=Pistachio+Gelato",
+                colorThemeName: "Roasted Pistachio & Ivory Cone",
+                colors: [
+                    { hex: "#8DA37E", name: "피스타치오 세이지" },
+                    { hex: "#F6EFE2", name: "와플 콘 아이보리" },
+                    { hex: "#4E3629", name: "다크 초코 시럽" }
+                ],
+                hours: "12:00 - 21:30",
+                tip: "꾸덕하고 고소한 수제 피스타치오 젤라또 위에 진한 에스프레소를 부어 먹는 아포가토 스타일이 인기입니다.",
+                tags: ["#수제젤라또", "#물빛도시카페", "#꾸덕고소"]
+            },
+            {
+                id: 12,
+                region: "cheonan",
+                regionLabel: "천안 · 두정역 인근",
+                name: "선셋 루프탑 라운지 204",
+                location: "천안시 서북구 두정역 1번 출구 앞 상가 5층",
+                category: "mood",
+                categoryLabel: "인스타 감성·데이트",
+                menu: "티라미수 라떼 & 로투스 비스코프 치즈케이크",
+                price: "라떼 6,200원 / 케이크 6,800원",
+                image: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=800&q=80",
+                fallback: "https://placehold.co/800x500/EFE4D8/5E3A24?text=Tiramisu+Latte",
+                colorThemeName: "Cocoa Powder & Mascarpone Sunset",
+                colors: [
+                    { hex: "#7F4F24", name: "코코아 시나몬" },
+                    { hex: "#F5EBE0", name: "마스카포네 크림" },
+                    { hex: "#D58936", name: "선셋 오렌지" }
+                ],
+                hours: "12:00 - 23:00",
+                tip: "1호선 전철(아산-천안 라인) 이용하는 통학생들이 하교길에 들르기 좋은 노을 맛집 루프탑 카페입니다.",
+                tags: ["#통학생추천", "#노을뷰맛집", "#티라미수라떼"]
+            }
+        ];
+
+        let currentFilter = 'all';
+        let currentRegion = 'all';
+        let searchQuery = '';
+
+        // 토스트 알림 함수
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastText = document.getElementById('toastText');
+            toastText.textContent = message;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            toast.classList.add('opacity-100');
+            setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0', 'pointer-events-none');
+            }, 2200);
+        }
+
+        // 클립보드 복사 함수 (iFrame 환경 호환 document.execCommand 사용)
+        function copyToClipboard(text, successMessage) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMessage || `'${text}' 복사 완료!`);
+            } catch (err) {
+                showToast('복사에 실패했습니다.');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // 전체 매뉴얼 요약 텍스트 복사
+        function copyManualSummary() {
+            const summary = spots.map((c, idx) => 
+                `${idx + 1}. [${c.regionLabel}] ${c.name}\n   - 위치: ${c.location}\n   - 대표메뉴: ${c.menu}\n   - 매칭컬러: ${c.colors.map(col => col.name).join(', ')}`
+            ).join('\n\n');
+            copyToClipboard(`[아산·천안 학교 근처 단골 맛집·카페 리뉴얼 매뉴얼]\n\n${summary}`, '전체 맛집·카페 매뉴얼이 복사되었습니다!');
+        }
+
+        // 카드 리스트 렌더링
+        function renderSpots() {
+            const grid = document.getElementById('cafeGrid');
+            const resultCount = document.getElementById('resultCount');
+
+            const filtered = spots.filter(spot => {
+                const matchesCategory = currentFilter === 'all' || spot.category === currentFilter;
+                const matchesRegion = currentRegion === 'all' || spot.region === currentRegion;
+                const q = searchQuery.toLowerCase().trim();
+                const matchesSearch = !q || 
+                    spot.name.toLowerCase().includes(q) || 
+                    spot.menu.toLowerCase().includes(q) || 
+                    spot.location.toLowerCase().includes(q) ||
+                    spot.regionLabel.toLowerCase().includes(q) ||
+                    spot.tags.some(tag => tag.toLowerCase().includes(q));
+                return matchesCategory && matchesRegion && matchesSearch;
+            });
+
+            resultCount.textContent = `총 ${filtered.length}곳`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full py-16 text-center bg-white rounded-3xl border border-stone-200">
+                        <p class="text-stone-500 font-medium mb-2">선택하신 조건에 맞는 맛집·카페가 없습니다.</p>
+                        <button onclick="resetFilters()" class="px-4 py-2 rounded-xl bg-espresso text-cream text-xs font-semibold">필터 초기화</button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(spot => {
+                const mainColor = spot.colors[0].hex;
+                const subColor = spot.colors[1].hex;
+                const pointColor = spot.colors[2].hex;
+
+                return `
+                <article class="group bg-white rounded-3xl overflow-hidden border border-stone-200/80 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <!-- 음식/음료 사진 영역 -->
+                    <div class="relative h-56 overflow-hidden bg-stone-100">
+                        <img src="${spot.image}" alt="${spot.menu}" 
+                             onerror="this.onerror=null; this.src='${spot.fallback}';"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        
+                        <!-- 상단 뱃지 -->
+                        <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
+                            <span class="px-3 py-1 rounded-full text-[11px] font-bold backdrop-blur-md bg-white/95 text-espresso shadow-xs">
+                                ${spot.categoryLabel}
+                            </span>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-espresso/85 text-amber-200 backdrop-blur-md">
+                                ${spot.regionLabel}
+                            </span>
+                        </div>
+
+                       
+                    </div>
+
+                    <!-- 가게 및 메뉴 정보 영역 -->
+                    <div class="p-5 flex-1 flex flex-col justify-between" style="border-top: 3px solid ${mainColor}">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-1">
+                                <h2 class="text-lg font-bold text-espresso group-hover:text-amber-800 transition">${spot.name}</h2>
+                            </div>
+                            <p class="text-xs text-stone-500 flex items-center gap-1 mb-3">
+                                <i data-lucide="navigation" class="w-3 h-3 shrink-0"></i>
+                                <span>${spot.location}</span>
+                            </p>
+
+                            <!-- 시그니처 메뉴 하이라이트 박스 -->
+                            <div class="p-3 rounded-2xl mb-3.5 transition-colors" style="background-color: ${subColor}66;">
+                                <div class="text-[11px] font-bold mb-0.5 flex items-center gap-1" style="color: ${pointColor}">
+                                    <i data-lucide="utensils" class="w-3 h-3"></i>
+                                    <span>SIGNATURE MENU</span>
+                                </div>
+                                <div class="font-bold text-sm text-espresso">${spot.menu}</div>
+                                <div class="text-[11px] text-stone-600 mt-0.5">${spot.price}</div>
+                            </div>
+
+                            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed line-clamp-2 mb-4">
+                                ${spot.tip}
+                            </p>
+                        </div>
+
+                        <div>
+                            <div class="flex flex-wrap gap-1.5 mb-4">
+                                ${spot.tags.map(tag => `
+                                    <span class="px-2.5 py-1 rounded-lg bg-stone-100 text-stone-600 text-[11px] font-medium">${tag}</span>
+                                `).join('')}
+                            </div>
+                            <button onclick="openDetailModal(${spot.id})" 
+                                    class="w-full py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 border"
+                                    style="border-color: ${mainColor}40; color: ${pointColor}; background-color: ${subColor}33;">
+                                <span>상세 매뉴얼 & 컬러 가이드 보기</span>
+                                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // 상세 모달 열기
+        function openDetailModal(id) {
+            const spot = spots.find(c => c.id === id);
+            if (!spot) return;
+
+            const modal = document.getElementById('detailModal');
+            const content = document.getElementById('modalContent');
+
+            content.innerHTML = `
+                <div class="relative h-60">
+                    <img src="${spot.image}" alt="${spot.menu}" onerror="this.src='${spot.fallback}'" class="w-full h-full object-cover">
+                    <button onclick="closeDetailModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-black/70 transition">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                    <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent p-5 text-white">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-400/90 text-espresso">${spot.regionLabel}</span>
+                            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-xs">${spot.categoryLabel}</span>
+                        </div>
+                        <h3 class="text-xl font-bold mt-2">${spot.name}</h3>
+                    </div>
+                </div>
+                <div class="p-6 space-y-5">
+                    <div class="grid grid-cols-2 gap-3 text-xs bg-stone-50 p-3.5 rounded-2xl border border-stone-200/70">
+                        <div>
+                            <span class="text-stone-400 block mb-0.5">위치 안내</span>
+                            <span class="font-semibold text-espresso">${spot.location}</span>
+                        </div>
+                        <div>
+                            <span class="text-stone-400 block mb-0.5">영업 시간</span>
+                            <span class="font-semibold text-espresso">${spot.hours}</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <span class="text-xs font-bold text-stone-400 uppercase tracking-wider block mb-1">Signature Menu & Pairing</span>
+                        <p class="font-bold text-base text-espresso">${spot.menu}</p>
+                        <p class="text-xs text-stone-500 mt-0.5">${spot.price}</p>
+                        <p class="text-sm text-stone-600 mt-3 leading-relaxed bg-amber-50/60 p-3.5 rounded-2xl border border-amber-100">
+                            💡 ${spot.tip}
+                        </p>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-stone-700">확정 컬러 팔레트 (${spot.colorThemeName})</span>
+                            <span class="text-[11px] text-stone-400">클릭 시 색상명 복사</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2.5">
+                            ${spot.colors.map(c => `
+                                <button onclick="copyToClipboard('${c.name}', '${c.name} 색상 복사됨!')" 
+                                        class="p-2.5 rounded-2xl border border-stone-200 hover:border-espresso transition text-left flex items-center gap-2.5">
+                                    <div class="w-8 h-8 rounded-xl shrink-0 shadow-inner border border-black/10" style="background-color: ${c.hex}"></div>
+                                    <div class="text-xs font-bold text-espresso leading-snug">${c.name}</div>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        // 상세 모달 닫기
+        function closeDetailModal() {
+            const modal = document.getElementById('detailModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 카테고리별 확정 컬러 팔레트
+        const FIXED_PALETTES = {
+            meal: {
+                themeName: "Golden Katsu & Savory Sauce (확정)",
+                colors: [
+                    { hex: "#C97A2B", name: "바삭 골드" },
+                    { hex: "#F7F3E8", name: "쌀밥 아이보리" },
+                    { hex: "#C0392B", name: "특제 소스 레드" }
+                ]
+            },
+            study: {
+                themeName: "Deep Matcha & Wood (확정)",
+                colors: [
+                    { hex: "#5A7D3B", name: "우지 말차" },
+                    { hex: "#EDE6D6", name: "오트밀 베이지" },
+                    { hex: "#2D3326", name: "다크 우드" }
+                ]
+            },
+            dessert: {
+                themeName: "Golden Caramel & Butter (확정)",
+                colors: [
+                    { hex: "#C87D32", name: "카라멜 앰버" },
+                    { hex: "#F7EAD7", name: "버터 크림" },
+                    { hex: "#6E3F19", name: "메이플 브라운" }
+                ]
+            },
+            mood: {
+                themeName: "Berry Cream & Espresso (확정)",
+                colors: [
+                    { hex: "#D9534F", name: "베리 레드" },
+                    { hex: "#F9EAE1", name: "생크림 아이보리" },
+                    { hex: "#4A3525", name: "에스프레소" }
+                ]
+            }
+        };
+
+        function updateFixedColorPreview() {
+            const catVal = document.getElementById('newCategory').value;
+            const palette = FIXED_PALETTES[catVal];
+            const preview = document.getElementById('fixedColorPreview');
+            preview.innerHTML = `
+                <div class="flex items-center gap-2">
+                    ${palette.colors.map(c => `<span class="w-5 h-5 rounded-md shadow-xs border border-black/10" style="background-color: ${c.hex}"></span>`).join('')}
+                    <span class="text-xs font-semibold text-stone-700 ml-1">${palette.themeName}</span>
+                </div>
+                <span class="text-[11px] text-stone-400 font-semibold">확정</span>
+            `;
+        }
+
+        document.getElementById('newCategory').addEventListener('change', updateFixedColorPreview);
+
+        function openAddModal() {
+            updateFixedColorPreview();
+            document.getElementById('addModal').classList.remove('hidden');
+            document.getElementById('addModal').classList.add('flex');
+        }
+
+        function closeAddModal() {
+            document.getElementById('addModal').classList.add('hidden');
+            document.getElementById('addModal').classList.remove('flex');
+        }
+
+        // 새 단골 맛집·카페 등록 폼 제출
+        document.getElementById('addCafeForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const catVal = document.getElementById('newCategory').value;
+            const regVal = document.getElementById('newRegion').value;
+            const catLabels = {
+                meal: "든든한 한 끼·단골 맛집",
+                study: "카공·조용한 카페",
+                dessert: "디저트·브런치 맛집",
+                mood: "인스타 감성·데이트"
+            };
+            const fixedPalette = FIXED_PALETTES[catVal];
+
+            const newSpot = {
+                id: Date.now(),
+                region: regVal,
+                regionLabel: regVal === 'asan' ? "아산 · 캠퍼스 인근" : "천안 · 캠퍼스 인근",
+                name: document.getElementById('newName').value,
+                location: document.getElementById('newLocation').value,
+                category: catVal,
+                categoryLabel: catLabels[catVal],
+                menu: document.getElementById('newMenu').value,
+                price: "매장 문의",
+                image: catVal === 'meal' 
+                    ? "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80"
+                    : "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80",
+                fallback: "https://placehold.co/800x500/EDE0D4/5C3D2E?text=New+Campus+Spot",
+                colorThemeName: fixedPalette.themeName,
+                colors: fixedPalette.colors,
+                hours: "10:00 - 22:00",
+                tip: document.getElementById('newDesc').value,
+                tags: ["#신규단골", regVal === 'asan' ? "#아산맛집" : "#천안맛집"]
+            };
+
+            spots.unshift(newSpot);
+            document.querySelector('[data-filter="all"]').textContent = `전체 보기 (${spots.length})`;
+            closeAddModal();
+            this.reset();
+            renderSpots();
+            showToast(`'${newSpot.name}' 스팟이 리뉴얼 매뉴얼에 등록되었습니다!`);
+        });
+
+        // 카테고리 필터 버튼 이벤트
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-espresso', 'text-cream', 'active');
+                    b.classList.add('bg-white', 'text-stone-800', 'border', 'border-stone-200');
+                });
+                btn.classList.remove('bg-white', 'text-stone-800', 'border', 'border-stone-200');
+                btn.classList.add('bg-espresso', 'text-cream', 'active');
+
+                currentFilter = btn.dataset.filter;
+                renderSpots();
+            });
+        });
+
+        // 지역(전체 / 아산 / 천안) 필터 버튼 이벤트
+        document.querySelectorAll('.region-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.region-btn').forEach(b => {
+                    b.classList.remove('bg-white', 'text-espresso', 'font-bold', 'shadow-xs', 'active');
+                    b.classList.add('text-stone-600', 'font-semibold');
+                });
+                btn.classList.remove('text-stone-600', 'font-semibold');
+                btn.classList.add('bg-white', 'text-espresso', 'font-bold', 'shadow-xs', 'active');
+
+                currentRegion = btn.dataset.region;
+                renderSpots();
+            });
+        });
+
+        // 검색 이벤트
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            renderSpots();
+        });
+
+        function resetFilters() {
+            currentFilter = 'all';
+            currentRegion = 'all';
+            searchQuery = '';
+            document.getElementById('searchInput').value = '';
+            document.querySelector('[data-filter="all"]').click();
+            document.querySelector('[data-region="all"]').click();
+        }
+
+        // 모달 바깥 클릭 시 닫기
+        window.addEventListener('click', (e) => {
+            if (e.target === document.getElementById('detailModal')) closeDetailModal();
+            if (e.target === document.getElementById('addModal')) closeAddModal();
+        });
+
+        // 초기 렌더링
+        window.addEventListener('DOMContentLoaded', () => {
+            renderSpots();
+        });
+    </script>
+</body>
+</html>
